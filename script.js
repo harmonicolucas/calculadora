@@ -47,6 +47,11 @@ function press(key) {
     state.fresh = true;
   } else if (key === "ac") {
     state = { current: "0", stored: null, op: null, fresh: true };
+  } else if (key === "back") {
+    if (!state.fresh && state.current !== "Erro") {
+      var digits = state.current.charAt(0) === "-" ? state.current.slice(1) : state.current;
+      state.current = digits.length <= 1 ? "0" : state.current.slice(0, -1);
+    }
   } else if (key === "+" || key === "-" || key === "*" || key === "/") {
     if (state.op && state.stored !== null && !state.fresh) {
       state.current = formatNumber(apply(parseFloat(state.stored), state.op, parseFloat(state.current)));
@@ -84,9 +89,9 @@ if (typeof document !== "undefined") {
   });
 
   document.addEventListener("keydown", function (event) {
-    var map = { Enter: "=", Escape: "ac", c: "ac", C: "ac", "%": "percent" };
+    var map = { Enter: "=", Escape: "ac", c: "ac", C: "ac", "%": "percent", Backspace: "back" };
     var key = map[event.key] || event.key;
-    if ("0123456789.+-*/=".indexOf(key) !== -1 || key === "ac" || key === "percent") {
+    if ("0123456789.+-*/=".indexOf(key) !== -1 || key === "ac" || key === "percent" || key === "back") {
       event.preventDefault();
       press(key);
     }
